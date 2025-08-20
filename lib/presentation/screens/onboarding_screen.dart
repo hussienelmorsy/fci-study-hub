@@ -23,6 +23,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color(0xFf001a4f),
       body: Container(
         padding: const EdgeInsets.only(bottom: 80),
         child: PageView(
@@ -33,23 +34,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           children: [
             _buildPage(
               'assets/images/onboarding_screen/Group_136.svg',
-              "5.1".tr, // "Welcome to FCI App",
+              "welcome_to_fci".tr, // "Welcome to FCI App",
             ),
             _buildPage(
               'assets/images/onboarding_screen/Group_364.svg',
-              "5.2".tr, // We offer you an integrated educational platform
+              "integrated_platform"
+                  .tr, // We offer you an integrated educational platform
             ),
             _buildPage(
               'assets/images/onboarding_screen/amico.svg',
-              "5.3".tr, // Browse all the faculty news
+              "browse_news".tr, // Browse all the faculty news
             ),
             _buildPage(
               'assets/images/onboarding_screen/cuate.svg',
-              "5.4".tr, // Check your daily lessons and weekly schedule
+              "check_schedule"
+                  .tr, // Check your daily lessons and weekly schedule
             ),
             _buildPage(
               'assets/images/onboarding_screen/rafiki.svg',
-              "5.5".tr, // Confirm your attendance
+              "confirm_attendance".tr, // Confirm your attendance
             ),
           ],
         ),
@@ -74,8 +77,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             const SizedBox(height: 20),
             Stack(
               children: [
-                Text(text, style: AppTextStyles.headline1),
-                Text(text, style: AppTextStyles.headline1Fill),
+                Center(
+                  child: Text(
+                    text,
+                    style: AppTextStyles.headline1,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                Center(
+                  child: Text(
+                    text,
+                    style: AppTextStyles.headline1Fill,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
               ],
             ),
           ],
@@ -94,10 +109,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         final prefs = await SharedPreferences.getInstance();
         await prefs.setBool(
             "onboarding_completed", true); // Set onboarding completed
-        Get.offNamed(AppRoutes.LOGIN); // Navigate to HomeScreen
+        Get.offNamed(AppRoutes.roleSelection); // Navigate to HomeScreen
       },
       child: Text(
-        "5.6".tr, //Get Started
+        "get_started".tr, //Get Started
         style: AppTextStyles.bodyText,
       ),
     );
@@ -113,7 +128,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           TextButton(
             onPressed: () => controller.jumpToPage(4),
             child: Text(
-              '5.7'.tr,
+              'skip'.tr,
               style: AppTextStyles.bodyText,
             ), // Skip
           ),
@@ -129,12 +144,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           TextButton(
             onPressed: () {
               controller.nextPage(
-                duration: const Duration(milliseconds: 2000),
+                duration: const Duration(milliseconds: 300),
                 curve: Curves.easeInOut,
               );
             },
-            child: Text('5.8'.tr,
-            style: AppTextStyles.bodyText,), // Next
+            child: Text(
+              'next'.tr,
+              style: AppTextStyles.bodyText,
+            ), // Next
           ),
         ],
       ),

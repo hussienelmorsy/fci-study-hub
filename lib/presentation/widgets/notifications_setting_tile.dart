@@ -11,9 +11,9 @@ class NotificationsSettingTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settingsProvider = context.watch<SettingsProvider>();
-    
+
     return SwitchListTile(
-      title: Text('6.5'.tr), // إشعارات التطبيق
+      title: Text('notifications'.tr), // إشعارات التطبيق
       value: settingsProvider.settings!.areNotificationsEnabled,
       onChanged: (value) => settingsProvider.toggleNotifications(value),
       secondary: const Icon(Icons.notifications),

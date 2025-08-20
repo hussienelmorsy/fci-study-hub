@@ -12,16 +12,16 @@ class LogoutTile extends StatelessWidget {
     final result = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('6.6'.tr),
-        content: Text('6.7'.tr),
+        title: Text('logout'.tr),
+        content: Text('logout_confirmation'.tr),
         actions: [
           TextButton(
             onPressed: () => Get.back(result: false),
-            child: Text('6.8'.tr),
+            child: Text('cancel'.tr),
           ),
           TextButton(
             onPressed: () => Get.back(result: true),
-            child: Text('6.9'.tr),
+            child: Text('logout'.tr),
           ),
         ],
       ),
@@ -29,16 +29,18 @@ class LogoutTile extends StatelessWidget {
 
     if (result == true) {
       // البحث عن AuthController لتشغيل عملية تسجيل الخروج
-      final authController = Get.find<AuthController>(); // استخدام AuthController بدلاً من AuthService
+      final authController = Get.find<
+          AuthController>(); // استخدام AuthController بدلاً من AuthService
       await authController.logout(); // استدعاء دالة logout() من AuthController
-      Get.offAllNamed(AppRoutes.LOGIN); // // بعد الخروج، العودة إلى شاشة تسجيل الدخول
+      Get.offAllNamed(
+          AppRoutes.roleSelection); // بعد الخروج، العودة إلى شاشة اختيار الدور
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      title: Text('6.6'.tr),
+      title: Text('logout'.tr),
       leading: const Icon(Icons.exit_to_app),
       onTap: () => _showLogoutDialog(context), // عند الضغط على "تسجيل الخروج"
     );

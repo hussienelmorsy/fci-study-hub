@@ -4,12 +4,10 @@ import 'package:fci_app_new/presentation/screens/home_screen.dart';
 import 'package:fci_app_new/presentation/screens/lecture_schedule_screen.dart';
 import 'package:fci_app_new/presentation/screens/more_screen.dart';
 import 'package:fci_app_new/presentation/screens/profile_screen.dart';
-import 'package:fci_app_new/presentation/screens/schedule_screen.dart';
 import 'package:fci_app_new/presentation/widgets/custom_bottom_nav_bar.dart';
-import 'package:fci_app_new/presentation/widgets/keep_alive_wrapper.dart';
 import 'package:fci_app_new/app_pages/bindings/lecture_schedule_binding.dart';
 import 'package:fci_app_new/app_pages/bindings/majors_binding.dart';
-import 'package:get/get.dart';
+import 'package:fci_app_new/app_pages/bindings/profile_binding.dart';
 import 'package:flutter/material.dart';
 
 class MainHomeScreen extends StatefulWidget {
@@ -33,6 +31,9 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
 
     // Initialize LectureScheduleBinding dependencies
     LectureScheduleBinding().dependencies();
+
+    // Initialize ProfileBinding dependencies for ProfileScreen
+    ProfileBinding().dependencies();
 
     // Initialize screens after dependencies are registered
     _screens = [

@@ -3,7 +3,8 @@ import 'package:fci_app_new/styles/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fci_app_new/app_pages/app_routes.dart'; //
-import 'package:flutter_svg/flutter_svg.dart'; //
+
+import 'package:google_fonts/google_fonts.dart'; //
 
 class RoleSelectionScreen extends StatelessWidget {
   const RoleSelectionScreen({super.key});
@@ -11,37 +12,41 @@ class RoleSelectionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white, //
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _buildLogo(),
-              const SizedBox(height: 30),
-              _buildTitle(),
-              const SizedBox(height: 10),
-              _buildSubtitle(),
-              const SizedBox(height: 100),
-              _buildRoleButton(
-                context,
-                text: 'الدخول كطالب'.tr,
-                role: 'user', // الدور المقابل لـ auth/login-user
-                onPressed: () {
-                  Get.toNamed(AppRoutes.LOGIN, arguments: 'user'); //
-                },
-              ),
-              const SizedBox(height: 20),
-              _buildRoleButton(
-                context,
-                text: 'الدخول كمدرس'.tr,
-                role: 'admin', // الدور المقابل لـ auth/login-admin
-                onPressed: () {
-                  Get.toNamed(AppRoutes.LOGIN, arguments: 'admin'); //
-                },
-              ),
-            ],
+      backgroundColor: Color(0xFF001a4f), //
+      body: SingleChildScrollView(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Column(
+              children: [
+                const SizedBox(height: 50),
+                _buildLogo(),
+                const SizedBox(height: 20),
+                _buildTitle(),
+                const SizedBox(height: 40),
+                _buildSubtitle(),
+                const SizedBox(height: 80),
+                _buildRoleButton(
+                  context,
+                  text: 'student_role'.tr,
+                  role: 'user',
+                  icon: Icons.school,
+                  onPressed: () {
+                    Get.toNamed(AppRoutes.login, arguments: 'user');
+                  },
+                ),
+                const SizedBox(height: 20),
+                _buildRoleButton(
+                  context,
+                  text: 'teacher_role'.tr,
+                  role: 'admin',
+                  icon: Icons.person,
+                  onPressed: () {
+                    Get.toNamed(AppRoutes.login, arguments: 'admin');
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -49,32 +54,43 @@ class RoleSelectionScreen extends StatelessWidget {
   }
 
   Widget _buildLogo() {
-    return SvgPicture.asset(
-      'assets/images/login_screen/Vector.svg', // تأكد من وجود المسار الصحيح لشعارك
-      height: 150,
-      width: 150,
+    return Image.asset(
+      'assets/icons/logo_icon.png',
+      height: 200,
+      width: 200,
     );
   }
 
   Widget _buildTitle() {
-    return Column(
-      children: [
-        Text('التعليم العالي في مصر'.tr, style: AppTextStyles.headline1), //
-        const SizedBox(height: 5),
-        Text('جامعة قناة السويس'.tr,
-            style:
-                AppTextStyles.bodyText.copyWith(color: AppColors.primary)), //
-        Text('كلية الحاسبات والمعلومات'.tr,
-            style:
-                AppTextStyles.bodyText.copyWith(color: AppColors.primary)), //
-      ],
+    return RichText(
+      textAlign: TextAlign.center,
+      text: TextSpan(
+        children: [
+          TextSpan(
+            text: 'Fci',
+            style: GoogleFonts.cairo(
+              fontSize: 32,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+            ),
+          ),
+          TextSpan(
+            text: 'Hub',
+            style: GoogleFonts.cairo(
+              fontSize: 32,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF0C8CE9),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   Widget _buildSubtitle() {
     return Text(
-      'اختر دورك لتسجيل الدخول'.tr, // يمكنك تعديل هذه الرسالة
-      style: AppTextStyles.bodyText, //
+      'اختر دورك لتسجيل الدخول'.tr,
+      style: AppTextStyles.bodyText.copyWith(color: Colors.white),
       textAlign: TextAlign.center,
     );
   }
@@ -82,20 +98,52 @@ class RoleSelectionScreen extends StatelessWidget {
   Widget _buildRoleButton(BuildContext context,
       {required String text,
       required String role,
+      required IconData icon,
       required VoidCallback onPressed}) {
-    return ElevatedButton(
-      onPressed: onPressed,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primary, //
-        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30),
+    return Container(
+      width: double.infinity,
+      height: 56,
+      margin: const EdgeInsets.symmetric(horizontal: 20),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            Color(0xFF0C8CE9),
+            Color(0xFF1E88E5),
+          ],
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
         ),
-        minimumSize: Size(Get.width * 0.7, 50), // جعل الزر عرضياً أكثر
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Color(0xFF0C8CE9).withValues(alpha: 0.3),
+            blurRadius: 12,
+            offset: Offset(0, 6),
+          ),
+        ],
       ),
-      child: Text(
-        text,
-        style: AppTextStyles.bodyText.copyWith(color: AppColors.secondary), //
+      child: ElevatedButton.icon(
+        onPressed: onPressed,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.transparent,
+          shadowColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+        icon: Icon(
+          icon,
+          color: Colors.white,
+          size: 24,
+        ),
+        label: Text(
+          text,
+          style: GoogleFonts.cairo(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: Colors.white,
+          ),
+        ),
       ),
     );
   }

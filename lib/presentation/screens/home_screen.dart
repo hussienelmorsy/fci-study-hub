@@ -210,7 +210,7 @@
 //           svgAsset: 'assets/images/home_screen/calendar.svg',
 //           title: '3.7'.tr,
 //           iconColor: Theme.of(context).iconTheme.color,
-//           routeName: AppRoutes.CHAT,
+//           routeName: AppRoutes.chat,
 //         ),
 //         SideMenuItem(
 //           svgAsset: 'assets/images/home_screen/notes.svg',
@@ -222,7 +222,7 @@
 //           svgAsset: 'assets/images/home_screen/chat.svg',
 //           title: '3.9'.tr,
 //           iconColor: Theme.of(context).iconTheme.color,
-//           routeName: AppRoutes.CHATS,
+//           routeName: AppRoutes.chats,
 //         ),
 //         SideMenuItem(
 //           svgAsset: 'assets/images/home_screen/settings.svg',
@@ -270,15 +270,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:fci_app_new/app_pages/app_routes.dart'; //
-import 'package:fci_app_new/presentation/controllers/majors_controller.dart'; // // استيراد متحكم التخصصات
-import 'package:fci_app_new/data/models/major_model.dart'; // // استيراد نموذج التخصص
-import 'package:fci_app_new/core/utils/app_theme.dart'; // // For AppColors, AppTextStyles
-import 'package:fci_app_new/presentation/widgets/custom_app_bar.dart'; // // إذا كنت تستخدم App bar مخصص
-import 'package:fci_app_new/styles/styles.dart'; // // For AppTextStyles, AppColors if defined there
+import 'package:fci_app_new/presentation/controllers/majors_controller.dart';
+import 'package:fci_app_new/styles/styles.dart';
+import 'package:fci_app_new/presentation/widgets/major_card.dart';
 
 class HomeScreen extends StatelessWidget {
-  HomeScreen({super.key});
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -288,13 +285,25 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         // يمكنك استخدام CustomAppBar إذا كانت موجودة لديك
-        title: Text('كلية الحاسبات والمعلومات'.tr), //
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              'assets/icons/logo_icon.png',
+              height: 42,
+              width: 42,
+            ),
+            const SizedBox(width: 8),
+            Text('faculty_name'.tr),
+          ],
+        ),
         centerTitle: true,
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
             onPressed: () {
-              // منطق البحث العام
+              // Navigate to search screen
+              Get.toNamed('/search');
             },
           ),
         ],
@@ -307,17 +316,18 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('حدث خطأ: ${controller.errorMessage.value}'.tr),
+                Text(
+                    '${'error_occurred'.tr}: ${controller.errorMessage.value}'),
                 const SizedBox(height: 10),
                 ElevatedButton(
                   onPressed: controller.fetchMajors,
-                  child: Text('إعادة المحاولة'.tr),
+                  child: Text('retry'.tr),
                 ),
               ],
             ),
           );
         } else if (controller.majors.isEmpty) {
-          return Center(child: Text('لا توجد أقسام لعرضها'.tr));
+          return Center(child: Text('no_departments'.tr));
         } else {
           return SingleChildScrollView(
             padding: const EdgeInsets.all(16.0),
@@ -329,7 +339,7 @@ class HomeScreen extends StatelessWidget {
                     Theme.of(context).brightness == Brightness.dark),
 
                 const SizedBox(height: 20),
-                Text('الأقسام'.tr,
+                Text('departments'.tr,
                     style: AppTextStyles.headline3), // عنوان الأقسام
                 const SizedBox(height: 10),
                 // عرض الأقسام في Grid View
@@ -386,51 +396,6 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-// Widget مخصص لبطاقة القسم (Major Card)
-class MajorCard extends StatelessWidget {
-  final MajorModel major; //
-
-  const MajorCard({super.key, required this.major});
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        // عند الضغط على القسم، انتقل إلى شاشة عرض المقررات الدراسية
-        // تم تعديل تمرير الـ arguments ليصبح Map
-        Get.toNamed(AppRoutes.COURSES_LIST, arguments: {
-          //
-          'majorId': major.id,
-          'majorName': major.title,
-        });
-      },
-      child: Card(
-        elevation: 4, //
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)), //
-        child: Column(
-          //
-          mainAxisAlignment: MainAxisAlignment.center, //
-          children: [
-            //
-            // يمكنك إضافة صورة رمزية للقسم هنا إذا كانت لديك
-            // مثلاً: Image.asset('assets/images/majors/${major.id}.png', height: 80),
-            Icon(Icons.computer, size: 60, color: AppColors.primary), //
-            const SizedBox(height: 10), //
-            Text(
-              major.title, //
-              style: AppTextStyles.headline3, //
-              textAlign: TextAlign.center, //
-              maxLines: 2, //
-              overflow: TextOverflow.ellipsis, //
-            ),
-          ],
-        ),
       ),
     );
   }

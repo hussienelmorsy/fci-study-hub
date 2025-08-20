@@ -13,7 +13,7 @@ class ChatsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('الدردشات'),
+        title: Text('chats'.tr),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Get.back(),
@@ -47,18 +47,24 @@ class ChatsScreen extends StatelessWidget {
             itemBuilder: (context, index) {
               final chat = chats[index];
               final participants = chat['participants'] as List<dynamic>;
-              final otherUserId = participants.firstWhere((id) => id != currentUserId);
+              final otherUserId =
+                  participants.firstWhere((id) => id != currentUserId);
               final lastMessage = chat['lastMessage'] ?? '';
-              final unreadCount = (chat['unreadCount'] as Map?)?[currentUserId] ?? 0;
+              final unreadCount =
+                  (chat['unreadCount'] as Map?)?[currentUserId] ?? 0;
 
               return FutureBuilder<DocumentSnapshot>(
-                future: FirebaseFirestore.instance.collection('users').doc(otherUserId).get(),
+                future: FirebaseFirestore.instance
+                    .collection('users')
+                    .doc(otherUserId)
+                    .get(),
                 builder: (context, userSnapshot) {
                   if (!userSnapshot.hasData) {
                     return const SizedBox.shrink();
                   }
 
-                  final userData = userSnapshot.data!.data() as Map<String, dynamic>;
+                  final userData =
+                      userSnapshot.data!.data() as Map<String, dynamic>;
                   final userName = userData['name'] ?? 'مستخدم';
                   final photoUrl = userData['photoUrl'] ?? '';
                   final isOnline = userData['isOnline'] ?? false;
@@ -70,7 +76,8 @@ class ChatsScreen extends StatelessWidget {
                           radius: 25,
                           backgroundImage: photoUrl.isNotEmpty
                               ? NetworkImage(photoUrl)
-                              : const AssetImage('assets/default_user.png') as ImageProvider,
+                              : const AssetImage('assets/default_user.png')
+                                  as ImageProvider,
                         ),
                         Positioned(
                           bottom: 0,
@@ -88,21 +95,27 @@ class ChatsScreen extends StatelessWidget {
                       ],
                     ),
                     title: Text(userName),
-                    subtitle: Text(lastMessage, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    subtitle: Text(lastMessage,
+                        maxLines: 1, overflow: TextOverflow.ellipsis),
                     trailing: unreadCount > 0
                         ? CircleAvatar(
                             radius: 12,
                             backgroundColor: Colors.blue,
                             child: Text(
                               unreadCount.toString(),
-                              style: const TextStyle(color: Colors.white, fontSize: 12),
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 12),
                             ),
                           )
                         : null,
                     onTap: () {
                       Get.toNamed(
-                        AppRoutes.CHAT,
-                        arguments: {'chatId': chat.id, 'otherUserId': otherUserId, 'userName': userName},
+                        AppRoutes.chat,
+                        arguments: {
+                          'chatId': chat.id,
+                          'otherUserId': otherUserId,
+                          'userName': userName
+                        },
                       );
                     },
                   );
@@ -120,15 +133,17 @@ class ChatsScreen extends StatelessWidget {
         type: BottomNavigationBarType.fixed,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.grid_view), label: 'المزيد'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'الملف الشخصي'),
-          BottomNavigationBarItem(icon: Icon(Icons.calendar_today), label: 'الجدول'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.person), label: 'الملف الشخصي'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.calendar_today), label: 'الجدول'),
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'الرئيسية'),
         ],
         currentIndex: 2,
         onTap: (index) {
-          if (index == 0) Get.toNamed(AppRoutes.MORE);
-          if (index == 1) Get.toNamed(AppRoutes.PROFILE);
-          if (index == 3) Get.toNamed(AppRoutes.MAIN_HOME_SCREEN);
+          if (index == 0) Get.toNamed(AppRoutes.more);
+          if (index == 1) Get.toNamed(AppRoutes.profile);
+          if (index == 3) Get.toNamed(AppRoutes.mainHomeScreen);
         },
       ),
     );
@@ -144,7 +159,8 @@ class ChatsScreen extends StatelessWidget {
             width: double.maxFinite,
             height: 300,
             child: StreamBuilder<QuerySnapshot>(
-              stream: FirebaseFirestore.instance.collection('users').snapshots(),
+              stream:
+                  FirebaseFirestore.instance.collection('users').snapshots(),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
@@ -160,7 +176,8 @@ class ChatsScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final user = users[index];
                     final userId = user.id;
-                    if (userId == currentUserId) return const SizedBox.shrink(); // ما نعرضش المستخدم نفسه
+                    if (userId == currentUserId)
+                      return const SizedBox.shrink(); // ما نعرضش المستخدم نفسه
 
                     final userData = user.data() as Map<String, dynamic>;
                     final userName = userData['name'] ?? 'مستخدم';
@@ -174,7 +191,8 @@ class ChatsScreen extends StatelessWidget {
                             radius: 20,
                             backgroundImage: photoUrl.isNotEmpty
                                 ? NetworkImage(photoUrl)
-                                : const AssetImage('assets/default_user.png') as ImageProvider,
+                                : const AssetImage('assets/default_user.png')
+                                    as ImageProvider,
                           ),
                           Positioned(
                             bottom: 0,
@@ -185,7 +203,8 @@ class ChatsScreen extends StatelessWidget {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: isOnline ? Colors.green : Colors.grey,
-                                border: Border.all(color: Colors.white, width: 2),
+                                border:
+                                    Border.all(color: Colors.white, width: 2),
                               ),
                             ),
                           ),
@@ -198,7 +217,7 @@ class ChatsScreen extends StatelessWidget {
                             ? '$currentUserId\_$userId'
                             : '$userId\_$currentUserId';
                         Get.toNamed(
-                          AppRoutes.CHAT,
+                          AppRoutes.chat,
                           arguments: {
                             'chatId': chatId,
                             'otherUserId': userId,

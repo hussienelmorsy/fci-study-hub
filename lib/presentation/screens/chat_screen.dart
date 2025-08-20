@@ -68,26 +68,32 @@ class ChatScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final message = messages[index];
                     final isMe = message['senderId'] == currentUserId;
-                    final timestamp = (message['timestamp'] as Timestamp?)?.toDate();
+                    final timestamp =
+                        (message['timestamp'] as Timestamp?)?.toDate();
                     final formattedTime = timestamp != null
                         ? DateFormat('hh:mm a').format(timestamp)
                         : '';
 
                     return Align(
-                      alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
+                      alignment:
+                          isMe ? Alignment.centerRight : Alignment.centerLeft,
                       child: Container(
-                        margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                        margin: const EdgeInsets.symmetric(
+                            vertical: 5, horizontal: 10),
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           color: isMe ? Colors.blue : Colors.grey[300],
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Column(
-                          crossAxisAlignment: isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                          crossAxisAlignment: isMe
+                              ? CrossAxisAlignment.end
+                              : CrossAxisAlignment.start,
                           children: [
                             Text(
                               message['content'],
-                              style: TextStyle(color: isMe ? Colors.white : Colors.black),
+                              style: TextStyle(
+                                  color: isMe ? Colors.white : Colors.black),
                             ),
                             const SizedBox(height: 5),
                             Text(
@@ -114,7 +120,7 @@ class ChatScreen extends StatelessWidget {
                   child: TextField(
                     controller: messageController,
                     decoration: InputDecoration(
-                      hintText: 'اكتب رسالة...',
+                      hintText: 'type_message'.tr,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(20),
                       ),
@@ -134,7 +140,10 @@ class ChatScreen extends StatelessWidget {
                             'isRead': false,
                           });
 
-                          await FirebaseFirestore.instance.collection('chats').doc(chatId).update({
+                          await FirebaseFirestore.instance
+                              .collection('chats')
+                              .doc(chatId)
+                              .update({
                             'lastMessage': messageController.text.trim(),
                             'lastMessageTime': FieldValue.serverTimestamp(),
                             'unreadCount': {
@@ -157,9 +166,13 @@ class ChatScreen extends StatelessWidget {
     );
   }
 
-  Future<void> _checkAndCreateChat(String chatId, String currentUserId, String otherUserId) async {
+  Future<void> _checkAndCreateChat(
+      String chatId, String currentUserId, String otherUserId) async {
     try {
-      final chatDoc = await FirebaseFirestore.instance.collection('chats').doc(chatId).get();
+      final chatDoc = await FirebaseFirestore.instance
+          .collection('chats')
+          .doc(chatId)
+          .get();
       if (!chatDoc.exists) {
         await FirebaseFirestore.instance.collection('chats').doc(chatId).set({
           'participants': [currentUserId, otherUserId],

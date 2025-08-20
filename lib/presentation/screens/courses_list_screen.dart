@@ -1,20 +1,20 @@
 // lib/presentation/screens/courses_list_screen.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:fci_app_new/app_pages/app_routes.dart'; //
-import 'package:fci_app_new/presentation/controllers/courses_list_controller.dart'; //
-import 'package:fci_app_new/data/models/course_model.dart'; //
-import 'package:fci_app_new/core/utils/app_theme.dart'; // For AppColors, AppTextStyles
-import 'package:fci_app_new/styles/styles.dart'; //
+import 'package:fci_app_new/app_pages/app_routes.dart';
+import 'package:fci_app_new/presentation/controllers/courses_list_controller.dart';
+import 'package:fci_app_new/data/models/course_model.dart';
+import 'package:fci_app_new/styles/styles.dart';
 
 class CoursesListScreen extends StatelessWidget {
-  final CoursesListController controller = Get.put(CoursesListController(Get.find())); //
+  final CoursesListController controller = Get.find<CoursesListController>(); //
   final String majorName; // اسم التخصص لعرضه في الـ AppBar
 
   CoursesListScreen({super.key})
-      : majorName = (Get.arguments is Map && Get.arguments.containsKey('majorName'))
-            ? Get.arguments['majorName'] //
-            : 'المقررات';
+      : majorName =
+            (Get.arguments is Map && Get.arguments.containsKey('majorName'))
+                ? Get.arguments['majorName'] //
+                : 'المقررات';
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +30,8 @@ class CoursesListScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.search),
             onPressed: () {
-              // منطق البحث عن المواد
+              // الانتقال إلى شاشة البحث
+              Get.toNamed(AppRoutes.coursesSearch);
             },
           ),
         ],
@@ -46,7 +47,8 @@ class CoursesListScreen extends StatelessWidget {
                 Text('حدث خطأ: ${controller.errorMessage.value}'.tr),
                 const SizedBox(height: 10),
                 ElevatedButton(
-                  onPressed: () => controller.fetchCourses(controller.majorId.value),
+                  onPressed: () =>
+                      controller.fetchCourses(controller.majorId.value),
                   child: Text('إعادة المحاولة'.tr),
                 ),
               ],
@@ -128,15 +130,36 @@ class CourseCard extends StatelessWidget {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
-                  _buildMaterialTypeItem(context, 'Exams', Icons.assignment,
-                      course.examsCount, 'exams', course.id, course.title, course.doctorName),
-                  _buildMaterialTypeItem(context, 'PDFs', Icons.picture_as_pdf,
-                      course.pdfsCount, 'pdfs', course.id, course.title, course.doctorName),
-                  _buildMaterialTypeItem(context, 'Books', Icons.book,
-                      course.booksCount, 'books', course.id, course.title, course.doctorName),
                   _buildMaterialTypeItem(
                       context,
-                      'Videos',
+                      'exams'.tr,
+                      Icons.assignment,
+                      course.examsCount,
+                      'exams',
+                      course.id,
+                      course.title,
+                      course.doctorName),
+                  _buildMaterialTypeItem(
+                      context,
+                      'pdfs'.tr,
+                      Icons.picture_as_pdf,
+                      course.pdfsCount,
+                      'pdfs',
+                      course.id,
+                      course.title,
+                      course.doctorName),
+                  _buildMaterialTypeItem(
+                      context,
+                      'books'.tr,
+                      Icons.book,
+                      course.booksCount,
+                      'books',
+                      course.id,
+                      course.title,
+                      course.doctorName),
+                  _buildMaterialTypeItem(
+                      context,
+                      'videos'.tr,
                       Icons.play_circle_fill,
                       course.videosCount,
                       'videos',
@@ -166,7 +189,8 @@ class CourseCard extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         // عند الضغط على نوع المادة، انتقل إلى شاشة عرض المحتوى الجديدة
-        Get.toNamed(AppRoutes.MATERIAL_VIEWER, arguments: { // <--- تم التعديل هنا: التوجيه إلى MATERIAL_VIEWER
+        Get.toNamed(AppRoutes.materialViewer, arguments: {
+          // <--- تم التعديل هنا: التوجيه إلى MATERIAL_VIEWER
           'courseId': courseId,
           'materialType': materialType,
           'courseTitle': courseTitle,
@@ -178,15 +202,18 @@ class CourseCard extends StatelessWidget {
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 4.0), //
+          padding:
+              const EdgeInsets.symmetric(vertical: 2.0, horizontal: 4.0), //
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min, //
             children: [
-              Flexible( //
+              Flexible(
+                //
                 child: Icon(icon, size: 24, color: AppColors.secondary), //
               ),
-              Flexible( //
+              Flexible(
+                //
                 child: Text(
                   title,
                   style: AppTextStyles.bodyTextSmall.copyWith(fontSize: 11), //
@@ -195,7 +222,8 @@ class CourseCard extends StatelessWidget {
                   textAlign: TextAlign.center, //
                 ),
               ),
-              Flexible( //
+              Flexible(
+                //
                 child: Text(
                   '${count} items'.tr, //
                   style: AppTextStyles.bodyTextSmall

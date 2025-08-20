@@ -42,16 +42,16 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     final onboardingCompleted = prefs.getBool('onboarding_completed') ?? false;
 
     if (onboardingCompleted) {
-      Get.offNamed(AppRoutes.LOGIN);
+      Get.offNamed(AppRoutes.roleSelection);
     } else {
-      Get.offNamed(AppRoutes.ONBOARDING);
+      Get.offNamed(AppRoutes.onboarding);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Color(0xFf001a4f),
       body: Center(
         child: Stack(
           alignment: Alignment.center,
@@ -59,13 +59,13 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
             RotationTransition(
               turns: Tween(begin: 0.0, end: 1.0).animate(_animationController),
               child: Image.asset(
-                'assets/images/fci_logo_border.png',
+                'assets/images/fci_logo_border-removebg-preview.png',
                 width: 220,
                 height: 220,
               ),
             ),
             Image.asset(
-              'assets/images/image1.png',
+              'assets/icons/logo_icon.png',
               width: 150,
               height: 150,
             ),

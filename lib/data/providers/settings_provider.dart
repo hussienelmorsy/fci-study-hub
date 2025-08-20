@@ -28,4 +28,10 @@ class SettingsProvider extends ChangeNotifier {
     await repository.saveSettings(_settings!);
     notifyListeners();
   }
+
+  Future<void> changeLanguage(Locale locale) async {
+    _settings = _settings?.copyWith(locale: locale);
+    await repository.saveSettings(_settings!);
+    notifyListeners();
+  }
 }

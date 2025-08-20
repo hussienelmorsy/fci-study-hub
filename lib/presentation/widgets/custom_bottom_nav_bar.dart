@@ -15,10 +15,10 @@ class CustomBottomNavBar extends StatelessWidget {
   });
 
   final List<String> _labels = [
-    '3.14'.tr, // 'الرئيسية',
-    '3.15'.tr, // 'الجدول',
-    '3.16'.tr, // 'الشخصية',
-    '3.17'.tr, // 'المزيد',
+    'home'.tr, // 'الرئيسية',
+    'schedule'.tr, // 'الجدول',
+    'profile'.tr, // 'الشخصية',
+    'more'.tr, // 'المزيد',
   ];
 
   final List<Icon> _icon = [

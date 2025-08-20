@@ -26,7 +26,7 @@ class AuthController extends GetxController {
     if (token != null && token.isNotEmpty) {
       // هنا يجب أن نحصل على البيانات من الـ Repository الذي يجلبها من SharedPreferences
       final user = await _authRepository.getCurrentUser(); //
-      if (user != null && user['email'] != null) {
+      if (user['email'] != null) {
         currentUser.value = user;
         log('AuthController: User loaded from local storage.');
       }
@@ -34,7 +34,8 @@ class AuthController extends GetxController {
   }
 
   // تم تعديل دالة login لتوقع قيمة منطقية (bool) من الـ Use Case
-  Future<bool> login(String email, String password, String role) async { // تم إضافة role
+  Future<bool> login(String email, String password, String role) async {
+    // تم إضافة role
     try {
       isLoading.value = true;
       // استدعاء الـ Use Case، وسيرجع true أو false
@@ -64,7 +65,7 @@ class AuthController extends GetxController {
       currentUser.value = null;
       log('AuthController: User logged out successfully.');
       // اختياري: توجيه المستخدم إلى شاشة تسجيل الدخول بعد تسجيل الخروج
-      // Get.offAllNamed(AppRoutes.LOGIN_SCREEN);
+      // Get.offAllNamed(AppRoutes.login_SCREEN);
     } catch (e) {
       log('AuthController: Error during logout: $e');
     }

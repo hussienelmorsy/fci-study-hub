@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../app_pages/app_routes.dart';
-import '../widgets/custom_bottom_nav_bar.dart';
 import '../widgets/dark_mode_setting_tile.dart';
+import '../widgets/language_setting_tile.dart';
 import '../widgets/logout_tile.dart';
 import '../widgets/notifications_setting_tile.dart';
 import '../widgets/settings_section_header.dart';
@@ -17,19 +17,11 @@ class MoreScreen extends StatefulWidget {
 }
 
 class _MoreScreenState extends State<MoreScreen> {
-  int _currentIndex = 3;
-
-  void _onBottomNavTapped(int index) {
-    setState(() {
-      _currentIndex = index; // Update the current index
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('6.1'.tr), // "المزيد
+        title: Text('more'.tr), // "المزيد
         centerTitle: true,
         leading: IconButton(
           icon: Icon(
@@ -37,7 +29,7 @@ class _MoreScreenState extends State<MoreScreen> {
             color: Theme.of(context).iconTheme.color,
           ),
           onPressed: () =>
-              Get.toNamed(AppRoutes.HOME_SCREEN), // Navigate to the home screen
+              Get.toNamed(AppRoutes.homeScreen), // Navigate to the home screen
         ),
       ),
       body: const SettingsList(),
@@ -54,11 +46,13 @@ class SettingsList extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        SettingsSectionHeader(title: '6.2'.tr), // "الإعدادات العامة
+        SettingsSectionHeader(
+            title: 'general_settings'.tr), // "الإعدادات العامة
         DarkModeSettingTile(),
         NotificationsSettingTile(),
+        LanguageSettingTile(),
         SettingsSectionDivider(),
-        SettingsSectionHeader(title: '6.3'.tr), // "الحساب
+        SettingsSectionHeader(title: 'account'.tr), // "الحساب
         LogoutTile(),
       ],
     );

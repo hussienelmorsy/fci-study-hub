@@ -105,6 +105,12 @@ class ApiService {
     });
   }
 
+  Future<void> download(String urlPath, String savePath,
+      {Function(int, int)? onReceiveProgress}) async {
+    await _dio.download(urlPath, savePath,
+        onReceiveProgress: onReceiveProgress);
+  }
+
   // Test connection method
   Future<bool> testConnection() async {
     try {

@@ -1,18 +1,13 @@
 // lib/presentation/screens/login_screen.dart
 import 'package:fci_app_new/app_pages/app_routes.dart';
-import 'package:fci_app_new/presentation/controllers/login_controller.dart'; //
-import 'package:fci_app_new/presentation/widgets/login_widgets.dart'; //
-// تم إزالة import 'package:fci_app_new/presentation/widgets/microsoft_login_button.dart'; // تم حذف هذا الاستيراد
-import 'package:fci_app_new/styles/styles.dart'; //
-import 'package:flutter/material.dart'; //
-import 'package:flutter_svg/svg.dart'; //
-import 'package:get/get.dart'; //
-import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart'; //
-import 'package:fci_app_new/data/helper/rive_controller.dart'; //
-import 'package:fci_app_new/core/utils/app_theme.dart'; // لـ AppColors
-// تأكد من استيراد هذه الملفات إذا كانت تستخدمها CustomTextField و CustomButton
-// import 'package:fci_app_new/presentation/widgets/custom_text_field.dart';
-// import 'package:fci_app_new/presentation/widgets/custom_button.dart';
+import 'package:fci_app_new/presentation/controllers/login_controller.dart';
+import 'package:fci_app_new/presentation/widgets/login_widgets.dart';
+import 'package:fci_app_new/styles/styles.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
+import 'package:fci_app_new/data/helper/rive_controller.dart';
 
 class LoginScreen extends StatelessWidget {
   // الحصول على المتحكم عبر Get.find() لأنه سيتم تهيئته بواسطة الـ Binding
@@ -38,7 +33,7 @@ class LoginScreen extends StatelessWidget {
           inAsyncCall: _controller.isLoading.value, //
           child: Scaffold(
             //
-            backgroundColor: AppColors.white, //
+            backgroundColor: Color(0xFF001a4f), //
             body: Form(
               //
               key: _controller.formKey, //
@@ -52,15 +47,13 @@ class LoginScreen extends StatelessWidget {
                     child: Column(
                       //
                       children: [
-                        const SizedBox(height: 100), //
+                        const SizedBox(height: 50), //
                         _buildLogo(), //
                         const SizedBox(height: 20), //
                         _buildTitle(), //
-                        const SizedBox(height: 20), //
+                        const SizedBox(height: 40), //
                         _buildRoleSubTitle(
                             actualRole), // استخدام العنوان الفرعي الجديد بناءً على الدور
-                        const SizedBox(height: 5), //
-                        _buildSubTitle2(), // (يظل كما هو)
                         const SizedBox(height: 80), //
                         // تم الاحتفاظ بهذه الـ Widgets كما هي بناءً على طلبك
                         EmailField(
@@ -78,47 +71,12 @@ class LoginScreen extends StatelessWidget {
                           passwordController: passwordController, //
                           passwordFocuseNode: passwordFocuseNode, //
                         ),
-                        const SizedBox(height: 10), //
-                        ElevatedButton(
-                          //
-                          onPressed: () async {
-                            // تمرير الدور إلى دالة تسجيل الدخول
-                            final success = await _controller.login(
-                              emailController.text,
-                              passwordController.text,
-                              actualRole,
-                            );
-                            if (success) {
-                              // التوجيه بعد تسجيل الدخول بنجاح
-                              Get.offAllNamed(AppRoutes.MAIN_HOME_SCREEN); //
-                            } else {
-                              // عرض رسالة خطأ
-                              Get.snackbar(
-                                'خطأ في تسجيل الدخول'.tr,
-                                'البريد الإلكتروني أو كلمة المرور غير صحيحة'.tr,
-                                snackPosition: SnackPosition.BOTTOM,
-                                backgroundColor: Colors.red,
-                                colorText: Colors.white,
-                              );
-                            }
-                          },
-                          child: Text('Login'), //
-                        ),
+                        const SizedBox(height: 20), //
+                        _buildLoginButton(actualRole),
                         const SizedBox(height: 10), //
                         _buildForgotPasswordButton(), //
                         AppGaping.kGap15, //
-                        // تم إزالة _buildMicrosoftLoginButton() بشكل كامل
-                        // يمكنك إضافة زر للعودة لاختيار الدور هنا إذا أردت
-                        TextButton(
-                          onPressed: () {
-                            Get.offAllNamed(AppRoutes.ROLE_SELECTION); //
-                          },
-                          child: Text(
-                            'العودة لاختيار الدور'.tr,
-                            style: AppTextStyles.bodyText
-                                .copyWith(color: AppColors.secondary), //
-                          ),
-                        ),
+                        _buildBackToRoleSelectionButton(),
                       ],
                     ),
                   ),
@@ -131,70 +89,177 @@ class LoginScreen extends StatelessWidget {
 
   Widget _buildLogo() {
     //
-    return SvgPicture.asset(
+    return Image.asset(
       //
-      'assets/images/login_screen/Vector.svg', //
-      height: 150, //
-      width: 150, //
+      'assets/icons/logo_icon.png', //
+      height: 200, //
+      width: 200, //
     );
   }
 
   Widget _buildTitle() {
     //
-    return Stack(
-      //
-      children: [
-        //
-        Text('1.7'.tr, style: AppTextStyles.headline1), //
-        Text('1.7'.tr, style: AppTextStyles.headline1Fill), //
-      ],
-    );
-  }
-
-  // دالة العنوان الفرعي الأصلية (تم الحفاظ عليها دون تغيير)
-  Widget _buildSubTitle() {
-    //
-    return Text(
-      //
-      '1.8'.tr, //
-      style: AppTextStyles.bodyText, //
-    );
-  }
-
-  Widget _buildSubTitle2() {
-    //
-    return Text(
-      //
-      '1.9'.tr, //
-      style: AppTextStyles.bodyText, //
+    return RichText(
+      textAlign: TextAlign.center,
+      text: TextSpan(
+        children: [
+          TextSpan(
+            text: 'Fci',
+            style: GoogleFonts.cairo(
+              fontSize: 32,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+            ),
+          ),
+          TextSpan(
+            text: 'Hub',
+            style: GoogleFonts.cairo(
+              fontSize: 32,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF0C8CE9),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   // دالة جديدة لإنشاء العنوان الفرعي بناءً على الدور
   Widget _buildRoleSubTitle(String role) {
-    String roleText = (role == 'user') ? 'كطالب' : 'كمدرس';
+    String roleKey = (role == 'user') ? 'login_as_student' : 'login_as_teacher';
     return Text(
-      'تسجيل الدخول $roleText'.tr,
-      style: AppTextStyles.bodyText, //
+      roleKey.tr,
+      style: AppTextStyles.bodyText.copyWith(color: Colors.white), //
       textAlign: TextAlign.center,
     );
   }
 
-  Widget _buildForgotPasswordButton() {
-    //
-    return Obx(() => TextButton(
-          //
-          onPressed: () {
-            //
-            _controller.textColor.value = Colors.blue; //
-            _controller.navigateToForgotPassword(); //
-          },
-          child: Text(
-            //
-            '1.6'.tr, //
-            style: TextStyle(color: _controller.textColor.value), //
+  Widget _buildLoginButton(String role) {
+    return Container(
+      width: double.infinity,
+      height: 56,
+      margin: const EdgeInsets.symmetric(horizontal: 20),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            Color(0xFF0C8CE9),
+            Color(0xFF1E88E5),
+          ],
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+        ),
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Color(0xFF0C8CE9).withOpacity(0.3),
+            blurRadius: 12,
+            offset: Offset(0, 6),
           ),
-        ));
+        ],
+      ),
+      child: ElevatedButton(
+        onPressed: () async {
+          // تمرير الدور إلى دالة تسجيل الدخول
+          final success = await _controller.login(
+            emailController.text,
+            passwordController.text,
+            role,
+          );
+          if (success) {
+            // التوجيه بعد تسجيل الدخول بنجاح
+            Get.offAllNamed(AppRoutes.mainHomeScreen);
+          } else {
+            // عرض رسالة خطأ
+            Get.snackbar(
+              'error'.tr,
+              'email_invalid'.tr,
+              snackPosition: SnackPosition.BOTTOM,
+              backgroundColor: Colors.red,
+              colorText: Colors.white,
+            );
+          }
+        },
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.transparent,
+          shadowColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+        child: Text(
+          'login'.tr, // تسجيل الدخول
+          style: GoogleFonts.cairo(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: Colors.white,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildForgotPasswordButton() {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 20),
+      child: TextButton(
+        onPressed: () {
+          _controller.textColor.value = Color(0xFF0C8CE9);
+          _controller.navigateToForgotPassword();
+        },
+        style: TextButton.styleFrom(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: BorderSide(
+              color: Colors.white.withOpacity(0.3),
+              width: 1,
+            ),
+          ),
+        ),
+        child: Text(
+          'forgot_password'.tr, // هل نسيت كلمة المرور؟
+          style: GoogleFonts.cairo(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+            color: Colors.white70,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBackToRoleSelectionButton() {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 20),
+      child: OutlinedButton.icon(
+        onPressed: () {
+          Get.offAllNamed(AppRoutes.roleSelection);
+        },
+        style: OutlinedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+          side: BorderSide(
+            color: Colors.white.withOpacity(0.5),
+            width: 1.5,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+        icon: Icon(
+          Icons.arrow_back_ios,
+          color: Colors.white70,
+          size: 18,
+        ),
+        label: Text(
+          'العودة لاختيار الدور'.tr,
+          style: GoogleFonts.cairo(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+            color: Colors.white70,
+          ),
+        ),
+      ),
+    );
   }
 
   // تم حذف Widget _buildMicrosoftLoginButton() بشكل كامل

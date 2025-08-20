@@ -102,13 +102,13 @@
 //         Get.toNamed(AppRoutes.HOME);
 //         break;
 //       case 1:
-//         Get.toNamed(AppRoutes.SCHEDULE);
+//         Get.toNamed(AppRoutes.schedule);
 //         break;
 //       case 2:
-//         Get.toNamed(AppRoutes.PROFILE);
+//         Get.toNamed(AppRoutes.profile);
 //         break;
 //       case 3:
-//         Get.toNamed(AppRoutes.MORE);
+//         Get.toNamed(AppRoutes.more);
 //         break;
 //     }
 //   }

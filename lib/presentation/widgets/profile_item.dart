@@ -4,7 +4,7 @@ class ProfileItem extends StatelessWidget {
   final String title;
   final String value;
 
-  const ProfileItem({required this.title, required this.value});
+  const ProfileItem({super.key, required this.title, required this.value});
 
   @override
   Widget build(BuildContext context) {

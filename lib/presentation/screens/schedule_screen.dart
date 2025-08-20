@@ -15,7 +15,7 @@ class AddEventScreen extends StatelessWidget {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.close, color: Colors.red),
-          onPressed: () => Get.offAllNamed(AppRoutes.MAIN_HOME_SCREEN),
+          onPressed: () => Get.offAllNamed(AppRoutes.mainHomeScreen),
         ),
         title: const Text('إضافة حدث'),
         centerTitle: true,

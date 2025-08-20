@@ -17,9 +17,9 @@
 
 //   final List<String> _routes = [
 //     AppRoutes.HOME,
-//     AppRoutes.SCHEDULE,
-//     AppRoutes.PROFILE,
-//     AppRoutes.MORE,
+//     AppRoutes.schedule,
+//     AppRoutes.profile,
+//     AppRoutes.more,
 //   ];
 
 //   final List<String> _labels = [

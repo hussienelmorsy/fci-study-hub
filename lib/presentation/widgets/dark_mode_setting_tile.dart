@@ -11,9 +11,9 @@ class DarkModeSettingTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settingsProvider = context.watch<SettingsProvider>();
-    
+
     return SwitchListTile(
-      title: Text('6.4'.tr), // "الوضع المظلم
+      title: Text('dark_mode'.tr), // "الوضع المظلم
       value: settingsProvider.settings!.isDarkMode,
       onChanged: (value) => settingsProvider.toggleDarkMode(value),
       secondary: const Icon(Icons.dark_mode),

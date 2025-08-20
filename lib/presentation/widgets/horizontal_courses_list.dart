@@ -59,7 +59,7 @@ class HorizontalCoursesList extends StatelessWidget {
       onTap: () {
         log('تم اختيار: ${item['title']}');
         Get.toNamed(
-          AppRoutes.PDF_SCREEN,
+          AppRoutes.pdfScreen,
           arguments: items[index]['title']!,
         );
       },

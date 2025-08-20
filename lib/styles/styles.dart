@@ -54,7 +54,7 @@ class AppTextStyles {
 
 class AppColors {
   static const Color primary = Color(0xFF1E88E5);
-  static const Color secondary = Color(0xFFF5C33B);
+  static const Color secondary = Color.fromARGB(255, 59, 93, 245);
   static const Color backgroundColor = Color(0xFFF7F8FA);
   static const Color textColor = Color.fromARGB(255, 255, 219, 219);
   static const Color white = Colors.white;

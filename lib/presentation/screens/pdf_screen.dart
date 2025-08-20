@@ -112,7 +112,7 @@
 //           selectedIndex: _selectedIndex,
 //           onTabSelected: (index) {
 //             if (index == 2) {
-//               Get.toNamed(AppRoutes.VIDEO_SCREEN);
+//               Get.toNamed(AppRoutes.videoScreen);
 //             } else {
 //               setState(() => _selectedIndex = index);
 //             }

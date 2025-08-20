@@ -1,40 +1,36 @@
 // lib/main.dart
 import 'dart:developer';
 
-import 'package:cloud_firestore/cloud_firestore.dart'; // (متبقي لميزات أخرى مثل الدردشة)
-import 'package:fci_app_new/app_pages/app_pages.dart'; //
-import 'package:fci_app_new/app_pages/app_routes.dart'; //
-import 'package:fci_app_new/data/api/api_service.dart'; //
+import 'package:fci_app_new/app_pages/app_pages.dart';
+import 'package:fci_app_new/app_pages/app_routes.dart';
+import 'package:fci_app_new/data/api/api_service.dart';
 import 'package:fci_app_new/data/datasources/remote/auth_remote_data_source.dart';
 import 'package:fci_app_new/data/datasources/remote/academic_remote_data_source.dart';
-import 'package:fci_app_new/data/providers/document_provider.dart'; //
-// تم حذف: import 'package:fci_app_new/data/services/auth_service.dart';
-import 'package:fci_app_new/domain/repository/auth_repository.dart'; //
-import 'package:fci_app_new/domain/repository/auth_repository_impl.dart'; //
+import 'package:fci_app_new/data/providers/document_provider.dart';
+import 'package:fci_app_new/domain/repository/auth_repository.dart';
+import 'package:fci_app_new/domain/repository/auth_repository_impl.dart';
 import 'package:fci_app_new/domain/repository/major_repository.dart';
 import 'package:fci_app_new/domain/repository/major_repository_impl.dart';
 import 'package:fci_app_new/domain/repository/profile_repository_impl.dart';
-import 'package:fci_app_new/domain/repository/settings_repository_impl.dart'; //
+import 'package:fci_app_new/domain/repository/settings_repository_impl.dart';
 import 'package:fci_app_new/domain/usecases/get_all_majors_use_case.dart';
 import 'package:fci_app_new/domain/usecases/login_user.dart';
-import 'package:fci_app_new/presentation/controllers/auth_controller.dart'; //
-import 'package:fci_app_new/presentation/controllers/login_controller.dart'; //
+import 'package:fci_app_new/presentation/controllers/auth_controller.dart';
 import 'package:fci_app_new/presentation/controllers/majors_controller.dart';
-import 'package:fci_app_new/presentation/controllers/profile_controller.dart'; // // استيراد ProfileController
-import 'package:fci_app_new/domain/repository/profile_repository.dart'; // // استيراد ProfileRepository
-import 'package:fci_app_new/presentation/screens/main_home_screen.dart'; //
-import 'package:fci_app_new/presentation/screens/splash_screen.dart'; //
-import 'package:fci_app_new/core/utils/app_initializer.dart'; //
-import 'package:fci_app_new/core/utils/app_theme.dart'; //
-import 'package:fci_app_new/data/datasources/locale/locale.dart'; //
-import 'package:firebase_auth/firebase_auth.dart'; // (متبقي لميزات أخرى مثل الدردشة)
+import 'package:fci_app_new/domain/repository/profile_repository.dart';
+import 'package:fci_app_new/core/utils/app_initializer.dart';
+import 'package:fci_app_new/core/utils/app_theme.dart';
+import 'package:fci_app_new/core/utils/app_logger.dart';
+import 'package:fci_app_new/core/utils/connectivity_service.dart';
+import 'package:fci_app_new/core/utils/performance_monitor.dart';
+import 'package:fci_app_new/data/datasources/locale/locale.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'core/firebase_options.dart'; //
-import 'data/providers/settings_provider.dart'; //
+import 'core/firebase_options.dart';
+import 'data/providers/settings_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -46,6 +42,14 @@ void main() async {
   final sharedPreferences = await SharedPreferences.getInstance();
   final isFirstRun = await AppInitializer.isFirstRun();
   final isLoggedIn = sharedPreferences.getBool('isLoggedIn') ?? false;
+
+  // Initialize services
+  AppLogger.info('App starting...', tag: 'MAIN');
+  PerformanceMonitor.startMeasurement('app_startup');
+
+  // Initialize connectivity service
+  Get.put(ConnectivityService());
+
   log('Main.dart - isLoggedIn (from SharedPreferences): $isLoggedIn');
 
   // Dependency Injection for API-based authentication
@@ -57,8 +61,6 @@ void main() async {
   Get.lazyPut<LoginUser>(() => LoginUser(Get.find<AuthRepository>()));
   Get.lazyPut<AuthController>(
       () => AuthController(Get.find<LoginUser>(), Get.find<AuthRepository>()));
-  Get.lazyPut<ProfileController>(() => ProfileController(
-      Get.find<ProfileRepository>(), Get.find<AuthRepository>()));
 
   // تسجيل ProfileRepositoryImpl
   Get.lazyPut<ProfileRepository>(
@@ -76,6 +78,9 @@ void main() async {
 
   // لا نحتاج لـ lazyPut ProfileController هنا، سيتم تهيئته عبر ProfileBinding
   // Get.lazyPut<ProfileController>(() => ProfileController(Get.find<ProfileRepository>(), Get.find<AuthRepository>()));
+
+  PerformanceMonitor.endMeasurement('app_startup');
+  AppLogger.info('App initialization completed', tag: 'MAIN');
 
   runApp(
     MultiProvider(
@@ -99,21 +104,21 @@ class MyApp extends StatelessWidget {
   final bool isFirstRun;
   final bool isLoggedIn;
 
-  MyApp({super.key, required this.isFirstRun, required this.isLoggedIn});
+  const MyApp({super.key, required this.isFirstRun, required this.isLoggedIn});
 
   @override
   Widget build(BuildContext context) {
     final settingsProvider = Provider.of<SettingsProvider>(context);
 
-    String initialRoute = AppRoutes.SPLASH;
+    String initialRoute = AppRoutes.splash;
     if (!isFirstRun && !isLoggedIn) {
-      initialRoute = AppRoutes.ROLE_SELECTION;
+      initialRoute = AppRoutes.roleSelection;
     } else if (isLoggedIn) {
-      initialRoute = AppRoutes.MAIN_HOME_SCREEN;
+      initialRoute = AppRoutes.mainHomeScreen;
     }
 
     return GetMaterialApp(
-      locale: Get.deviceLocale,
+      locale: settingsProvider.settings?.locale ?? Get.deviceLocale,
       translations: MyLocale(),
       fallbackLocale: const Locale('ar', 'SA'),
       title: 'FCI App',

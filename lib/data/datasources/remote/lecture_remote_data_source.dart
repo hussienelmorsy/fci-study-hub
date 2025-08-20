@@ -17,14 +17,12 @@ class LectureRemoteDataSource {
 
       if (response.statusCode == 200) {
         // **تم التعديل هنا:** الوصول إلى القائمة الفعلية عبر مفتاح 'data'
-        final List<dynamic> lectureTimesJson = response.data['data']; // <--- هذا هو التعديل الأساسي
+        final List<dynamic> lectureTimesJson =
+            response.data['data']; // <--- هذا هو التعديل الأساسي
 
-        // التأكد من أن القائمة ليست null قبل التحويل (اختياري، لكن يفضل)
-        if (lectureTimesJson == null) {
-          return []; // إرجاع قائمة فارغة إذا كانت البيانات null
-        }
-
-        return lectureTimesJson.map((json) => LectureTimeModel.fromJson(json)).toList(); //
+        return lectureTimesJson
+            .map((json) => LectureTimeModel.fromJson(json))
+            .toList();
       } else {
         throw ApiException(response.statusCode!, response.data.toString()); //
       }
