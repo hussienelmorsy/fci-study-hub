@@ -2,6 +2,7 @@
 import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:fci_app_new/data/api/api_service.dart'; //
+import 'package:fci_app_new/core/services/token_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthRemoteDataSource {
@@ -49,7 +50,7 @@ class AuthRemoteDataSource {
 
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove('token');
+    await TokenStore.clear();
     await prefs.remove('isLoggedIn');
     await prefs.remove('userEmail');
     await prefs.remove('userId');
