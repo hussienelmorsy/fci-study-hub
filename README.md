@@ -18,13 +18,11 @@ This app is designed to provide students with a complete set of academic and pro
 - **State Management:** GetX
 - **Rive** for animations
 
-## Project Status 🚧
-
-This project is currently under active development.  
-Future updates will include more features like quizzes, notifications, and discussion forums.
+## Project Status
+Graduation project (2025), rated Excellent.
 
 ## Getting Started 🚀
 
 1. Clone the repo:
    ```bash
-   git clone https://github.com/yourusername/fci-study-hub.git
+   git clone https://github.com/hussienelmorsy/fci-study-hub.git
