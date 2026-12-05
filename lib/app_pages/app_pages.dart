@@ -23,7 +23,7 @@ import 'package:fci_app_new/test_video_player.dart';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:fci_app_new/core/services/token_store.dart';
 
 // استيراد الـ Bindings
 import 'package:fci_app_new/app_pages/bindings/auth_binding.dart';
@@ -118,8 +118,7 @@ class AppPages {
 
   // دالة مساعدة جديدة للتحقق من حالة تسجيل الدخول محلياً
   static Future<bool> _checkLocalLoginStatus() async {
-    final prefs = await SharedPreferences.getInstance(); //
-    final token = prefs.getString('token');
+    final token = await TokenStore.read();
     return token != null && token.isNotEmpty;
   }
 
