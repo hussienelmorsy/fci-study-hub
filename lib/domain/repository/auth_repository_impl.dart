@@ -1,6 +1,7 @@
 // lib/domain/repository/auth_repository_impl.dart
 import 'package:fci_app_new/data/datasources/remote/auth_remote_data_source.dart'; //
 import 'package:fci_app_new/domain/repository/auth_repository.dart'; //
+import 'package:fci_app_new/core/services/token_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
@@ -14,7 +15,7 @@ class AuthRepositoryImpl implements AuthRepository {
       final response = await _remoteDataSource.loginUser(email, password, role); //
       if (response['token'] != null) {
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('token', response['token']);
+        await TokenStore.save(response['token'] as String);
         await prefs.setBool('isLoggedIn', true);
         await prefs.setString('userEmail', email);
         await prefs.setString('userRole', role);
@@ -29,7 +30,7 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove('token');
+    await TokenStore.clear();
     await prefs.remove('isLoggedIn');
     await prefs.remove('userEmail');
     await prefs.remove('userRole');
@@ -66,8 +67,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<String?> getAuthToken() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString('token');
+    return await TokenStore.read();
   }
 
   @override
