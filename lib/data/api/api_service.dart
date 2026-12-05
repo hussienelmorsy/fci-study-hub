@@ -1,6 +1,6 @@
 // lib/data/api/api_service.dart
 import 'package:dio/dio.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:fci_app_new/core/services/token_store.dart';
 import 'dart:developer';
 
 class ApiService {
@@ -33,8 +33,7 @@ class ApiService {
 
         // إذا لم يكن الطلب إلى نقطة نهاية عامة (أي يتطلب مصادقة)، أضف رمز المصادقة
         if (!isPublicEndpoint) {
-          final prefs = await SharedPreferences.getInstance();
-          final token = prefs.getString('token');
+          final token = await TokenStore.read();
           if (token != null) {
             options.headers['Authorization'] = 'Bearer $token';
             log('Request: Token added for ${options.uri}');
