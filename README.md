@@ -1,28 +1,41 @@
-# FCI Study Hub 📚
+# FCI Study Hub
 
-An educational e-learning platform dedicated to the **Faculty of Computers and Information at Suez Canal University**.  
-This app is designed to provide students with a complete set of academic and professional resources for all academic years.
+An educational app for students of the Faculty of Computers and Information at Suez Canal University. It gives students their curriculum, course materials and external training courses in one place.
 
-## Features ✅
+## Features
 
-- 📘 Access the full curriculum organized by year and course
-- 🎓 Browse and enroll in external courses to improve technical and soft skills
-- 📂 Downloadable resources, lecture notes, and revision materials
-- 🔍 User-friendly interface for fast navigation
-- 💡 Supports academic success and professional development
+- Curriculum organized by year, major and course
+- External courses to build technical and soft skills
+- Lecture materials, PDFs and videos
+- Lecture schedule and events
+- Chat between users
+- Login and registration for students and admins
 
-## Technologies Used 🛠️
+## Tech stack
 
-- **Flutter** for cross-platform mobile development
-- **Firebase** for backend services and user authentication
-- **State Management:** GetX
-- **Rive** for animations
+- Flutter and Dart
+- **Backend:** a REST API hosted at `fcihub.onrender.com`. Login, registration and password reset go through it, using Dio.
+- **Firebase:** Firebase Auth and Cloud Firestore are used for the chat feature.
+- **State management:** GetX (controllers and navigation) and Provider (settings and documents)
+- The auth token is kept in the platform keystore with flutter_secure_storage
+- Rive for animations
 
-## Project Status
+## Project status
+
 Graduation project (2025), rated Excellent.
 
-## Getting Started 🚀
+## Getting started
 
 1. Clone the repo:
    ```bash
    git clone https://github.com/hussienelmorsy/fci-study-hub.git
+   cd fci-study-hub
+   ```
+2. Install dependencies:
+   ```bash
+   flutter pub get
+   ```
+3. Run the app:
+   ```bash
+   flutter run
+   ```
