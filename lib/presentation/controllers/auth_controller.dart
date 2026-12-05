@@ -3,7 +3,7 @@ import 'dart:developer';
 import 'package:fci_app_new/domain/repository/auth_repository.dart'; //
 import 'package:fci_app_new/domain/usecases/login_user.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart'; // لإدارة التخزين المحلي
+import 'package:fci_app_new/core/services/token_store.dart'; // رمز الدخول محفوظ في التخزين الآمن
 
 class AuthController extends GetxController {
   final LoginUser _loginUser; //
@@ -21,8 +21,7 @@ class AuthController extends GetxController {
   }
 
   Future<void> _loadCurrentUserFromLocal() async {
-    final prefs = await SharedPreferences.getInstance();
-    final token = prefs.getString('token');
+    final token = await TokenStore.read();
     if (token != null && token.isNotEmpty) {
       // هنا يجب أن نحصل على البيانات من الـ Repository الذي يجلبها من SharedPreferences
       final user = await _authRepository.getCurrentUser(); //
