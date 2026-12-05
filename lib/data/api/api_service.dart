@@ -1,9 +1,7 @@
 // lib/data/api/api_service.dart
 import 'package:dio/dio.dart';
-import 'package:dio/io.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:developer';
-import 'dart:io';
 
 class ApiService {
   final Dio _dio;
@@ -16,18 +14,6 @@ class ApiService {
           receiveTimeout: const Duration(seconds: 30),
           sendTimeout: const Duration(seconds: 30),
         )) {
-    // Configure SSL/TLS settings for HTTPS connections
-    (_dio.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () {
-      final client = HttpClient();
-      client.badCertificateCallback =
-          (X509Certificate cert, String host, int port) {
-        // For development/testing purposes - accept all certificates
-        // In production, you should implement proper certificate validation
-        return true;
-      };
-      return client;
-    };
-
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) async {
         // قائمة بنقاط النهاية التي لا تتطلب رمز مصادقة (فقط نقاط تسجيل الدخول/التسجيل/إعادة تعيين كلمة المرور)
@@ -61,20 +47,16 @@ class ApiService {
         }
 
         log('Request: ${options.method} ${options.uri}');
-        log('Headers: ${options.headers}');
-        log('Data: ${options.data}');
         return handler.next(options);
       },
       onResponse: (response, handler) {
         log('Response Status: ${response.statusCode}');
-        log('Response Data: ${response.data}');
         return handler.next(response);
       },
       onError: (DioException e, handler) {
         log('Error Type: ${e.type}');
         log('Error Message: ${e.message}');
         log('Error Response Status: ${e.response?.statusCode}');
-        log('Error Response Data: ${e.response?.data}');
         return handler.next(e);
       },
     ));
