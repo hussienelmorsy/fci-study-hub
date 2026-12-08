@@ -24,6 +24,16 @@ An educational app for students of the Faculty of Computers and Information at S
 
 Graduation project (2025), rated Excellent.
 
+## Screenshots
+
+Real captures of the app running against the live API at 390x844, not mock-ups:
+
+| Home | Curriculum | Materials | Schedule |
+| --- | --- | --- | --- |
+| ![Home](docs/screenshots/home.png) | ![Curriculum](docs/screenshots/curriculum.png) | ![Materials](docs/screenshots/materials.png) | ![Schedule](docs/screenshots/schedule.png) |
+
+**Web build:** the app also compiles for web (`flutter build web`, built and tested with Flutter 3.32.8). No hosted web demo is published yet: the backend does not send CORS headers, so a browser build cannot log in until CORS is enabled on the API. The screenshots above were taken from that web build.
+
 ## Getting started
 
 1. Clone the repo:
