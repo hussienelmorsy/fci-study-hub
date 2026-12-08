@@ -1,6 +1,8 @@
 // lib/data/repositories/profile_repository_impl.dart
+import 'package:fci_app_new/core/config/demo_mode.dart';
 import 'package:fci_app_new/data/api/api_service.dart'; //
 import 'package:fci_app_new/data/models/profile_model.dart'; //
+import 'package:fci_app_new/data/demo/demo_data.dart';
 import 'package:fci_app_new/data/models/teacher_model.dart'; //
 import 'package:fci_app_new/domain/repository/profile_repository.dart'; //
 import 'package:dio/dio.dart'; //
@@ -13,6 +15,8 @@ class ProfileRepositoryImpl implements ProfileRepository {
 
   @override
   Future<ProfileModel> getStudentProfile() async {
+    if (DemoMode.enabled) return ProfileModel.fromJson(DemoData.studentProfile());
+
     try {
       final response = await _apiService.get('/user/profile'); //
       log('ProfileRepositoryImpl - API Response for /user/profile: ${response.statusCode}, Data: ${response.data}');
@@ -32,6 +36,8 @@ class ProfileRepositoryImpl implements ProfileRepository {
 
   @override
   Future<TeacherModel> getTeacherProfile() async {
+    if (DemoMode.enabled) return TeacherModel.fromJson(DemoData.teacherProfile());
+
     try {
       final response = await _apiService.get('/user/admin/profile'); //
       log('ProfileRepositoryImpl - API Response for /user/admin/profile: ${response.statusCode}, Data: ${response.data}');

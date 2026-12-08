@@ -7,13 +7,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
+import 'package:fci_app_new/core/config/demo_mode.dart';
 import 'package:fci_app_new/data/helper/rive_controller.dart';
 
 class LoginScreen extends StatelessWidget {
   // الحصول على المتحكم عبر Get.find() لأنه سيتم تهيئته بواسطة الـ Binding
   final LoginController _controller = Get.find<LoginController>(); //
-  final TextEditingController emailController = TextEditingController(); //
-  final TextEditingController passwordController = TextEditingController(); //
+  // Prefilled in the web demo so a visitor can open the app in one tap.
+  final TextEditingController emailController =
+      TextEditingController(text: DemoMode.enabled ? DemoMode.email : ''); //
+  final TextEditingController passwordController =
+      TextEditingController(text: DemoMode.enabled ? DemoMode.password : ''); //
   final FocusNode passwordFocuseNode = FocusNode(); //
   final RxBool isObscureText = true.obs; //
   final riveHelper = RiveAnimationControllerHelper(); //
@@ -73,6 +77,7 @@ class LoginScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 20), //
                         _buildLoginButton(actualRole),
+                        _buildDemoNote(),
                         const SizedBox(height: 10), //
                         _buildForgotPasswordButton(), //
                         AppGaping.kGap15, //
@@ -193,6 +198,21 @@ class LoginScreen extends StatelessWidget {
             fontWeight: FontWeight.w700,
             color: Colors.white,
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDemoNote() {
+    if (!DemoMode.enabled) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Text(
+        'نسخة تجريبية للعرض: كل البيانات المعروضة وهمية ومحفوظة داخل التطبيق.',
+        textAlign: TextAlign.center,
+        style: GoogleFonts.cairo(
+          fontSize: 12,
+          color: Colors.white70,
         ),
       ),
     );

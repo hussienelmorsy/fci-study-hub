@@ -1,8 +1,10 @@
 // lib/data/data_sources/remote/auth_remote_data_source.dart
 import 'dart:developer';
 import 'package:dio/dio.dart';
+import 'package:fci_app_new/core/config/demo_mode.dart';
 import 'package:fci_app_new/data/api/api_service.dart'; //
 import 'package:fci_app_new/core/services/token_store.dart';
+import 'package:fci_app_new/data/demo/demo_data.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthRemoteDataSource {
@@ -19,6 +21,13 @@ class AuthRemoteDataSource {
       endpoint = 'auth/login-admin'; //
     } else {
       throw Exception('Invalid role specified for login.');
+    }
+
+    if (DemoMode.enabled) {
+      // The web demo has no backend: any valid form input signs in.
+      await Future.delayed(const Duration(milliseconds: 400));
+      log('Demo mode: returning the sample login response for $email');
+      return DemoData.loginResponse();
     }
 
     try {
@@ -60,6 +69,8 @@ class AuthRemoteDataSource {
 
   // تم تعديل دالة resetPassword لترجع Future<bool>
   Future<bool> resetPassword(String email) async {
+    // The web demo has no backend; report success so the flow stays usable.
+    if (DemoMode.enabled) return true;
     try {
       final response = await _apiService.post(
         'auth/forgot-password', //
@@ -75,6 +86,7 @@ class AuthRemoteDataSource {
 
   // تم تعديل اسم الدالة إلى verifyOtp (ليطابق الـ Repository) وترجع Future<bool>
   Future<bool> verifyOtp(String email, String otp) async {
+    if (DemoMode.enabled) return true;
     try {
       final response = await _apiService.post(
         'auth/verify-reset-code', //
@@ -89,6 +101,7 @@ class AuthRemoteDataSource {
 
   // تم تعديل اسم الدالة إلى createNewPassword (ليطابق الـ Repository) وترجع Future<bool>
   Future<bool> createNewPassword(String email, String newPassword) async {
+    if (DemoMode.enabled) return true;
     try {
       final response = await _apiService.post(
         'auth/reset-password', //

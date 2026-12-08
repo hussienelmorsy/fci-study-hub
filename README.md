@@ -24,15 +24,21 @@ An educational app for students of the Faculty of Computers and Information at S
 
 Graduation project (2025), rated Excellent.
 
+## Live web demo
+
+https://hussienelmorsy.github.io/fci-study-hub/
+
+The demo runs entirely on sample data bundled into the build: login, departments, courses, materials, schedule and profile. There are no real students, marks or university numbers in it, and the app makes no network calls, so it works without any backend. The login screen is prefilled; any email and a password of 6 or more characters also works.
+
+The real backend is not public. It lives at `fcihub.onrender.com`, is deployed from a teammate's account, and does not send CORS headers, so a browser build cannot reach it. The web build and its Pages workflow live on the [`web-demo`](https://github.com/hussienelmorsy/fci-study-hub/tree/web-demo) branch: `lib/core/config/demo_mode.dart` switches web builds to the sample data in `lib/data/demo/demo_data.dart`, while Android builds still call the real API.
+
 ## Screenshots
 
-Real captures of the app running against the live API at 390x844, not mock-ups:
+Captured from the live demo above at 390x844, not mock-ups:
 
 | Home | Curriculum | Materials | Schedule |
 | --- | --- | --- | --- |
 | ![Home](docs/screenshots/home.png) | ![Curriculum](docs/screenshots/curriculum.png) | ![Materials](docs/screenshots/materials.png) | ![Schedule](docs/screenshots/schedule.png) |
-
-**Web build:** the app also compiles for web (`flutter build web`, built and tested with Flutter 3.32.8). No hosted web demo is published yet: the backend does not send CORS headers, so a browser build cannot log in until CORS is enabled on the API. The screenshots above were taken from that web build.
 
 ## Getting started
 

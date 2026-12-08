@@ -1,7 +1,9 @@
 // lib/data/datasources/remote/academic_remote_data_source.dart
 import 'dart:developer';
 import 'package:dio/dio.dart';
+import 'package:fci_app_new/core/config/demo_mode.dart';
 import 'package:fci_app_new/data/api/api_service.dart'; //
+import 'package:fci_app_new/data/demo/demo_data.dart';
 import 'package:fci_app_new/data/models/major_model.dart'; //
 import 'package:fci_app_new/data/models/course_model.dart'; // استيراد CourseModel
 
@@ -12,6 +14,11 @@ class AcademicRemoteDataSource {
 
   /// يجلب جميع التخصصات (Majors) من الـ API
   Future<List<MajorModel>> getAllMajors() async {
+    if (DemoMode.enabled) {
+      await Future.delayed(const Duration(milliseconds: 300));
+      return DemoData.majors().map(MajorModel.fromJson).toList();
+    }
+
     try {
       final response = await _apiService.get('/major'); //
       log('AcademicRemoteDataSource: API Response for /major: ${response.statusCode}, Data: ${response.data}');

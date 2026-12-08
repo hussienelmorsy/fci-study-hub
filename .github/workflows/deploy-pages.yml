@@ -1,8 +1,14 @@
 name: Deploy web demo to GitHub Pages
 
-# Manual only: the backend does not send CORS headers yet, so a published
-# browser build cannot log in. Run this by hand once that is fixed.
+# The web build runs on sample data (see lib/core/config/demo_mode.dart), so it
+# deploys without the backend. Pushes to web-demo redeploy it; it can also be
+# run by hand.
 on:
+  push:
+    branches: [web-demo]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
   workflow_dispatch:
 
 permissions:
