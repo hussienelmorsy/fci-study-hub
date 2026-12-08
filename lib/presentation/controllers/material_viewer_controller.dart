@@ -13,6 +13,7 @@ import 'package:fci_app_new/data/datasources/remote/material_management_remote_d
 import 'package:fci_app_new/domain/usecases/get_materials_by_course_and_type_use_case.dart'; //
 import 'package:fci_app_new/domain/repository/auth_repository.dart'; // // لجلب دور المستخدم
 import 'package:dio/dio.dart'; //
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 class MaterialViewerController extends GetxController {
   final GetMaterialsByCourseAndTypeUseCase _getMaterialsUseCase;
@@ -679,6 +680,7 @@ class MaterialViewerController extends GetxController {
 
   /// الحصول على مجلد التنزيل العام مع إنشاء مجلد FCIHUB
   Future<Directory?> _getPublicDownloadDirectory() async {
+    if (kIsWeb) return null;
     try {
       // الحصول على مجلد التنزيل العام
       String downloadsPath;

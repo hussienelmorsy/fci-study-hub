@@ -11,6 +11,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fci_app_new/data/models/material_item_model.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 class PdfViewerScreen extends StatefulWidget {
   final MaterialItemModel material; //
@@ -111,7 +112,13 @@ class _PdfViewerScreenState extends State<PdfViewerScreen>
     try {
       final String sourceUrl = widget.material.url; //
 
-      if (sourceUrl.startsWith('http://') || sourceUrl.startsWith('https://')) {
+      if (kIsWeb &&
+          (sourceUrl.startsWith('http://') || sourceUrl.startsWith('https://'))) {
+        // الويب لا يملك نظام ملفات: نعرض الرابط مباشرة بدل تنزيله إلى ملف مؤقت
+        _finalPathToDisplay = sourceUrl;
+        _isDownloaded = true;
+      } else if (sourceUrl.startsWith('http://') ||
+          sourceUrl.startsWith('https://')) {
         // إذا كان رابط شبكة، قم بمحاولة التنزيل أولاً
         final response = await http.get(Uri.parse(sourceUrl));
 
@@ -148,6 +155,10 @@ class _PdfViewerScreenState extends State<PdfViewerScreen>
         }
       } else {
         // إذا كان مسار ملف محلي (مثل /data/user/0/...)
+        if (kIsWeb) {
+          _errorMessage = 'مسار الملف المحلي غير متاح على الويب.';
+          return;
+        }
         final file = File(sourceUrl);
         if (await file.exists()) {
           _finalPathToDisplay = sourceUrl;

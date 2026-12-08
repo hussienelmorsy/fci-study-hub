@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart' as ph;
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 /// خدمة إدارة الأذونات مع دعم الحوارات الأصلية للنظام
 class PermissionService {
@@ -15,6 +16,9 @@ class PermissionService {
     bool showRationale = true,
   }) async {
     log('$_logTag: Requesting storage permission');
+
+    // المتصفح لا يمنح أذونات تخزين من نوع أندرويد
+    if (kIsWeb) return PermissionResult.granted();
 
     // تحديد الإذن المناسب حسب إصدار Android
     ph.Permission permission = _getStoragePermission();
@@ -62,6 +66,8 @@ class PermissionService {
     String? customMessage,
   }) async {
     log('$_logTag: Requesting camera permission');
+
+    if (kIsWeb) return PermissionResult.granted();
 
     ph.PermissionStatus status = await ph.Permission.camera.status;
 
@@ -141,7 +147,7 @@ class PermissionService {
 
   /// تحديد إذن التخزين المناسب حسب إصدار Android
   static ph.Permission _getStoragePermission() {
-    if (Platform.isAndroid) {
+    if (!kIsWeb && Platform.isAndroid) {
       // Android 13+ يستخدم أذونات محددة للوسائط
       return ph.Permission.photos; // للصور والفيديوهات
     }

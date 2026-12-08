@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:path/path.dart' as path;
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 /// خدمة إدارة الأصول المحلية والملفات المرفوعة
 class LocalAssetService {
@@ -31,6 +32,9 @@ class LocalAssetService {
     required String destinationPath,
     Function(int received, int total)? onProgress,
   }) async {
+    if (kIsWeb) {
+      throw Exception('تنزيل الملفات إلى الجهاز غير متاح في نسخة الويب.');
+    }
     try {
       log('$_logTag: Copying asset $assetPath to $destinationPath');
 
@@ -216,6 +220,7 @@ class LocalAssetService {
 
   /// الحصول على حجم الملفات المحلية
   static Future<int> getLocalStorageSize() async {
+    if (kIsWeb) return 0;
     try {
       final appDir = await getApplicationDocumentsDirectory();
       final uploadDir = Directory('${appDir.path}/uploaded_materials');
@@ -239,6 +244,7 @@ class LocalAssetService {
 
   /// الحصول على مجلد التنزيل العام مع إنشاء مجلد FCIHUB
   static Future<Directory?> getPublicDownloadDirectory() async {
+    if (kIsWeb) return null;
     try {
       String downloadsPath;
 

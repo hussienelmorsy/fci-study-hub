@@ -30,6 +30,9 @@ class ConnectivityService extends GetxService {
   
   /// Start periodic connectivity checking
   void _startConnectivityCheck() {
+    // The browser has no raw socket API; the platform reports connectivity for us.
+    if (kIsWeb) return;
+
     // Check immediately
     checkConnectivity();
     
@@ -42,6 +45,7 @@ class ConnectivityService extends GetxService {
   
   /// Check internet connectivity
   Future<bool> checkConnectivity() async {
+    if (kIsWeb) return true;
     if (_isChecking.value) return _isConnected.value;
     
     _isChecking.value = true;
