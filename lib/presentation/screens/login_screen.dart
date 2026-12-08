@@ -208,7 +208,7 @@ class LoginScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Text(
-        'نسخة تجريبية للعرض: كل البيانات المعروضة وهمية ومحفوظة داخل التطبيق.',
+        'نسخة تجريبية: كل البيانات المعروضة وهمية.',
         textAlign: TextAlign.center,
         style: GoogleFonts.cairo(
           fontSize: 12,
