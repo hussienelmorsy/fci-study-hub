@@ -101,33 +101,27 @@ class MajorCard extends StatelessWidget {
     );
   }
 
+  /// Sample artwork bundled with the demo: one designed tile per department,
+  /// so every card matches the subject it opens.
   String _getMajorImage(String majorTitle) {
-    // Return appropriate image based on major title
     final title = majorTitle.toLowerCase();
 
-    if (title.contains('حاسب') ||
-        title.contains('computer') ||
-        title.contains('علوم الحاسب')) {
-      return 'assets/images/major_screen/coumputer_since.jpg';
-    } else if (title.contains('معلومات') ||
-        title.contains('information') ||
-        title.contains('نظم المعلومات')) {
-      return 'assets/images/major_screen/information_system.jpg';
-    } else if (title.contains('ذكي') ||
+    if (title.contains('حيوية') || title.contains('bio')) {
+      return 'assets/images/major_screen/bio.png';
+    } else if (title.contains('تكنولوجيا') || title.contains('technology')) {
+      return 'assets/images/major_screen/it.png';
+    } else if (title.contains('ذكاء') ||
         title.contains('ai') ||
         title.contains('artificial') ||
         title.contains('اصطناعي')) {
-      return 'assets/images/major_screen/Artificial.jpg';
-    } else if (title.contains('حيوية') ||
-        title.contains('bio') ||
-        title.contains('معلوماتية حيوية')) {
-      return 'assets/images/major_screen/Bioinformatics.jpg';
+      return 'assets/images/major_screen/ai.png';
     } else if (title.contains('هندسة') ||
         title.contains('software') ||
         title.contains('برمجيات')) {
-      return 'assets/images/major_screen/Software_Engineering.png';
-    } else {
-      return 'assets/images/major_screen/general.jpg'; // Default image
+      return 'assets/images/major_screen/se.png';
+    } else if (title.contains('معلومات') || title.contains('information')) {
+      return 'assets/images/major_screen/is.png';
     }
+    return 'assets/images/major_screen/cs.png';
   }
 }

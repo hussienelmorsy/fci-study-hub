@@ -62,6 +62,19 @@ class MaterialRemoteDataSource {
       'assets/dummy/exam/dummy_exam_2.pdf', // بناءً على الصورة، هذه الأسماء عامة
     ];
     const String defaultThumbnail = 'assets/dummy/video/dummy_thumbnail.png'; //
+    // Sample thumbnails bundled with the demo, one per course subject.
+    const Map<String, String> courseThumbnails = {
+      '1': 'assets/dummy/video/thumb_elearning.png',
+      '2': 'assets/dummy/video/thumb_multimedia.png',
+      '3': 'assets/dummy/video/thumb_gis.png',
+      '4': 'assets/dummy/video/thumb_neural.png',
+      '5': 'assets/dummy/video/thumb_security.png',
+      '6': 'assets/dummy/video/thumb_databases.png',
+      '7': 'assets/dummy/video/thumb_ai.png',
+      '8': 'assets/dummy/video/thumb_software.png',
+      '9': 'assets/dummy/video/thumb_cloud.png',
+      '10': 'assets/dummy/video/thumb_iot.png',
+    };
 
     // قائمة المواد وأسماء الدكاترة من البيانات الحقيقية
     final Map<String, Map<String, dynamic>> courseData = {
@@ -146,7 +159,7 @@ class MaterialRemoteDataSource {
           ? currentAssetPaths[i % currentAssetPaths.length]
           : '';
       String? thumbnail = (materialType == 'videos' && assetUrl.isNotEmpty)
-          ? defaultThumbnail
+          ? (courseThumbnails[courseId] ?? defaultThumbnail)
           : null;
 
       mockData.add(MaterialItemModel(
